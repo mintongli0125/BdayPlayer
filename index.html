@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>A birthday mixtape for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:600 16px Nunito,system-ui,sans-serif;color:#4a2350;text-align:center;
+background:radial-gradient(circle,#fff 3px,transparent 4px) 0 0/46px 46px,#ffc9de}
+.flags{display:flex;justify-content:center;overflow:hidden}
+.flags i{flex:0 0 36px;height:42px;background:#ff5d8f;clip-path:polygon(0 0,100% 0,50% 100%)}
+.flags i:nth-child(3n+2){background:#ffc43d}.flags i:nth-child(3n){background:#4cc9c0}
+main{max-width:520px;margin:auto;padding:16px}
+h1{font:400 clamp(2rem,9vw,3.2rem)/1.15 'Cherry Bomb One',cursive;color:#d6246e;margin:8px 0;overflow-wrap:anywhere}
+.card{background:#fffaf0;border:4px solid #4a2350;border-radius:28px;padding:18px;box-shadow:0 8px 0 #4a2350}
+input{width:100%;padding:10px 14px;margin:4px 0;border:2px solid #d9a9c4;border-radius:14px;font:inherit;background:#fff;color:#4a2350}
+button{font:800 1rem Nunito,sans-serif;background:#ffc43d;color:#4a2350;border:3px solid #4a2350;border-radius:99px;padding:9px 18px;margin:5px;cursor:pointer;box-shadow:0 4px 0 #4a2350}
+button:active{transform:translateY(3px);box-shadow:none}
+h2{font:400 1.3rem 'Cherry Bomb One',cursive;margin:14px 0 2px}
+#pics{display:flex;justify-content:center;gap:10px;margin:64px 0 24px}
+.pal{position:relative;flex:1;max-width:110px;aspect-ratio:1;animation:hop .6s ease-in-out infinite alternate}
+.pal:nth-child(even){animation-delay:-.6s}
+.pal img,.pal span{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid #fff;background:#ffe08a;display:grid;place-items:center;font-size:2.5rem}
+.hat{position:absolute;width:50%;height:58%;left:25%;top:-46%;transform:rotate(-8deg)}
+.hat:before{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,100% 100%,0 100%);background:repeating-linear-gradient(-25deg,#4cc9c0 0 9px,#ff5d8f 9px 18px)}
+.hat:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#ffc43d;left:calc(50% - 8px);top:-8px}
+@keyframes hop{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-18px) rotate(4deg)}}
+.screen{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#4a2350}
+.screen>*{width:100%;height:100%;border:0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.pal{animation:none}}
+</style>
+</head>
+<body>
+<div class="flags" id="flags"></div>
+<main>
+<section id="setup" hidden>
+  <h1>Make a birthday mixtape</h1>
+  <form class="card" id="form">
+    <h2>Who’s it for?</h2><input id="name" placeholder="Their name" maxlength="40" required>
+    <h2>4 YouTube songs</h2><div id="songs"></div>
+    <h2>4 picture links</h2><div id="photos"></div>
+    <p id="err" role="alert"></p>
+    <button>Make their gift</button>
+  </form>
+</section>
+<section id="party" hidden>
+  <h1 id="hello"></h1>
+  <p>made with love, just for you 🎂</p>
+  <div id="pics"></div>
+  <div class="card">
+    <div class="screen"><div id="yt"></div></div>
+    <p id="count" aria-live="polite"></p>
+    <button id="prev">⏮ Back</button><button id="play">▶ Play</button><button id="next">Next ⏭</button>
+  </div>
+  <p><button id="copy">Copy gift link</button><button id="edit">Edit</button></p>
+  <input id="link" readonly aria-label="Gift link">
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('flags').innerHTML='<i></i>'.repeat(40);
+for(let i=1;i<=4;i++){
+  $('songs').innerHTML+=`<input class="s" type="url" placeholder="YouTube link ${i}" aria-label="YouTube link ${i}" ${i==1?'required':''}>`;
+  $('photos').innerHTML+=`<input class="p" type="url" placeholder="Picture link ${i}" aria-label="Picture link ${i}">`;
+}
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+const ytId=u=>(u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1];
+let data,player,at=0,ready=false;
+
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const links=[...document.querySelectorAll('.s')].map(x=>x.value.trim()).filter(Boolean);
+  const s=links.map(ytId);
+  if(s.includes(undefined)){$('err').textContent='One of those isn’t a YouTube video link. Paste the link to a single video.';return}
+  const p=[...document.querySelectorAll('.p')].map(x=>x.value.trim()).filter(Boolean);
+  location.hash=enc({n:$('name').value.trim(),s,p});
+};
+
+function show(){
+  data=null;
+  try{if(location.hash)data=dec(location.hash.slice(1))}catch(e){}
+  $('setup').hidden=!!data;$('party').hidden=!data;
+  if(!data)return;
+  at=0;
+  $('hello').textContent=`Happy bday, ${data.n}! 🎉`;
+  $('link').value=location.href;
+  $('pics').replaceChildren(...[0,1,2,3].map(i=>{
+    const d=document.createElement('div');d.className='pal';
+    const face=document.createElement(data.p[i]?'img':'span');
+    const fallback=()=>{const f=document.createElement('span');f.textContent='🥳';face.replaceWith(f)};
+    if(data.p[i]){face.alt='Birthday picture';face.onerror=fallback;face.src=data.p[i]}else face.textContent='🥳';
+    const hat=document.createElement('b');hat.className='hat';
+    d.append(face,hat);return d;
+  }));
+  label();
+  if(ready)player.cueVideoById(data.s[0]);else loadYT();
+}
+const label=()=>$('count').textContent=`Song ${at+1} of ${data.s.length}`;
+function loadYT(){
+  if(window.YT)return;
+  const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.body.append(t);
+}
+window.onYouTubeIframeAPIReady=()=>{
+  player=new YT.Player('yt',{videoId:data.s[at],playerVars:{playsinline:1},events:{
+    onReady:()=>ready=true,
+    onStateChange:e=>{$('play').textContent=e.data==1?'⏸ Pause':'▶ Play';if(e.data==0)go(1)}
+  }});
+};
+function go(step){
+  at=(at+step+data.s.length)%data.s.length;label();
+  if(ready)player.loadVideoById(data.s[at]);
+}
+$('prev').onclick=()=>go(-1);
+$('next').onclick=()=>go(1);
+$('play').onclick=()=>{if(ready)player.getPlayerState()==1?player.pauseVideo():player.playVideo()};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(location.href);$('copy').textContent='Copied!'}
+  catch(e){$('link').select();$('copy').textContent='Press copy on the selected link'}
+};
+$('edit').onclick=()=>{
+  $('name').value=data.n;
+  document.querySelectorAll('.s').forEach((x,i)=>x.value=data.s[i]?'https://youtu.be/'+data.s[i]:'');
+  document.querySelectorAll('.p').forEach((x,i)=>x.value=data.p[i]||'');
+  if(ready)player.pauseVideo();
+  $('party').hidden=true;$('setup').hidden=false;
+  history.replaceState(null,'',location.pathname);
+};
+onhashchange=show;
+show();
+</script>
+</body>
+</html>
