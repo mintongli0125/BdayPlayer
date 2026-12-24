@@ -57,6 +57,12 @@ h2{font:400 2.2vh 'Cherry Bomb One',cursive;margin:.5vh 0 0}
 .start{position:absolute;left:18.5cqw;top:15.5cqw;width:63cqw;height:35cqw;margin:0;padding:0 4cqw;border:4px solid #fff;border-radius:50%;background:#4a2350e6;color:#fff;font:400 4.4cqw/1.2 'Cherry Bomb One',cursive;box-shadow:none;z-index:1}
 .start:active{transform:none}
 .start:disabled{cursor:default;opacity:.9}
+/* pink candy buttons on the front of each tier: up = previous song, down = next song */
+.nb{position:absolute;left:50cqw;width:9.5cqw;height:9.5cqw;margin:0 0 0 -4.75cqw;padding:0;border:3px solid #4a2350;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd9e7 0 12%,#f78fb3 45%,#e0608f);color:#4a2350;font:800 4.4cqw/1 Nunito,sans-serif;box-shadow:0 2px 0 #4a2350;z-index:3}
+.nb:after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.nb:active{transform:translateY(2px);box-shadow:none}
+#up{top:58.75cqw}
+#down{top:73cqw}
 #candles{position:absolute;inset:0;z-index:2;pointer-events:none}
 #candles i{position:absolute;width:var(--w);height:4.6cqw;margin:-4.6cqw 0 0 calc(var(--w)/-2);border:1px solid #4a2350;border-radius:2px;background:repeating-linear-gradient(35deg,#4cc9c0 0 4px,#fff 4px 8px)}
 #candles i:nth-child(even){background:repeating-linear-gradient(35deg,#ff5d8f 0 4px,#fff 4px 8px)}
@@ -110,6 +116,8 @@ h2{font:400 2.2vh 'Cherry Bomb One',cursive;margin:.5vh 0 0}
     <div id="sprinkles" aria-hidden="true"></div>
     <div class="screen"><div id="yt"></div></div>
     <button id="start" class="start" type="button" disabled>Loading…</button>
+    <button id="up" class="nb" type="button" aria-label="Previous song">▲</button>
+    <button id="down" class="nb" type="button" aria-label="Next song">▼</button>
     <div id="candles" role="img"></div>
   </div></div>
   <p id="count" aria-live="polite"></p>
@@ -303,6 +311,8 @@ function go(step){
   if(ready)player.loadVideoById(data.s[at]);
 }
 $('start').onclick=()=>{$('start').hidden=true;if(ready)player.playVideo()};
+$('up').onclick=()=>go(-1);
+$('down').onclick=()=>go(1);
 $('prev').onclick=()=>go(-1);
 $('next').onclick=()=>go(1);
 $('play').onclick=()=>{if(ready)player.getPlayerState()==1?player.pauseVideo():player.playVideo()};
