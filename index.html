@@ -9,12 +9,19 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden}
-body{display:flex;flex-direction:column;height:100dvh;font:600 16px Nunito,system-ui,sans-serif;color:#4a2350;text-align:center;background:radial-gradient(circle,#fff 3px,transparent 4px) 0 0/46px 46px,#ffc9de}
+body{display:flex;flex-direction:column;height:100dvh;padding-top:32px;font:600 16px Nunito,system-ui,sans-serif;color:#4a2350;text-align:center;background:radial-gradient(circle,#fff 3px,transparent 4px) 0 0/46px 46px,#ffc9de}
 [hidden]{display:none!important}
-.flags{display:flex;overflow:hidden;flex:none}
-.flags i{flex:0 0 36px;height:2.5vh;background:#ff5d8f;clip-path:polygon(0 0,100% 0,50% 100%)}
-.flags i:nth-child(3n+2){background:#ffc43d}.flags i:nth-child(3n){background:#4cc9c0}
-section{flex:1;min-height:0;padding:6px 10px;display:flex;flex-direction:column}
+
+/* party background: bunting + balloons streaming upward */
+#deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bunting{position:absolute;left:0;top:0;width:100%;height:50px}
+.bl{position:absolute;top:calc(100% + 12px);width:var(--w);height:calc(var(--w)*1.18);border-radius:50% 50% 47% 47%/55% 55% 45% 45%;border:2px solid #4a2350;background:radial-gradient(ellipse at 32% 28%,#fff9 0 10%,#fff0 11%),var(--c);transform-origin:50% 140%;animation:rise var(--t) linear infinite,sway var(--s) ease-in-out infinite alternate}
+.bl:before{content:"";position:absolute;left:50%;top:100%;height:70px;margin-left:-1px;border-left:2px solid #4a235099}
+.bl:after{content:"";position:absolute;left:50%;top:100%;margin:-1px 0 0 -5px;width:10px;height:8px;background:var(--c);clip-path:polygon(50% 0,100% 100%,0 100%)}
+@keyframes rise{to{translate:0 calc(-100vh - 130px)}}
+@keyframes sway{from{transform:translateX(-16px) rotate(-6deg)}to{transform:translateX(16px) rotate(6deg)}}
+
+section{position:relative;z-index:1;flex:1;min-height:0;padding:6px 10px;display:flex;flex-direction:column}
 h1{font:400 min(8vw,5vh)/1.15 'Cherry Bomb One',cursive;color:#d6246e;margin:0;overflow-wrap:anywhere}
 input{width:100%;min-width:0;padding:.4vh 10px;margin:.2vh 0;border:2px solid #d9a9c4;border-radius:12px;font:600 max(12px,1.8vh) Nunito,sans-serif;background:#fff;color:#4a2350}
 button{font:800 .95rem Nunito,sans-serif;background:#ffc43d;color:#4a2350;border:3px solid #4a2350;border-radius:99px;padding:6px 14px;margin:3px;cursor:pointer;box-shadow:0 3px 0 #4a2350}
@@ -28,15 +35,35 @@ h2{font:400 2.2vh 'Cherry Bomb One',cursive;margin:.5vh 0 0}
 #party>*{position:relative;z-index:2;flex:none}
 #party>#stage{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
 #stage.tall{place-items:start center!important}
-#stage.tall #cake{margin-top:11cqw}
-#cake{width:min(92cqw,70cqh);height:min(92cqw,70cqh);position:relative;container-type:size;border-radius:50%;border:4px solid #4a2350;background:radial-gradient(circle,#ffe3ee 0 64%,#f78fb3 65%);box-shadow:0 8px 0 #c98b5e,0 11px 0 #4a2350}
-.screen{position:absolute;left:15%;top:15%;width:70%;height:70%;border:4px solid #fff;border-radius:50%;clip-path:circle(50%);overflow:hidden;background:#4a2350;isolation:isolate}
-.screen>*{position:absolute;top:0;left:-39%;width:178%;height:100%;border:0}
+
+/* ---- the two-tier cake: pink frosting on top, brown cake sides ----
+   JS sets the width; height is always 0.95 x width, and everything inside is measured in cqw (1% of cake width) */
+#cake{width:min(80cqw,70cqh);height:min(72cqw,63cqh);position:relative;container-type:size}
+.plate{position:absolute;left:-4cqw;top:28cqw;width:108cqw;height:60cqw;border-radius:50%;border:4px solid #4a2350;background:radial-gradient(ellipse closest-side,#fff 0 72%,#cdbbd0 73% 75%,#fff 76% 90%,#eadbe9 100%);box-shadow:0 2cqw 0 #cbb8cb,0 calc(2cqw + 4px) 0 #4a2350}
+.drip{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wall{position:absolute;border:4px solid #4a2350;border-top:0;overflow:hidden;background:linear-gradient(90deg,#0000004d,#0000 26%,#ffffff33 38%,#0000 54%,#0000 70%,#00000052),#c98b5e}
+.w1{left:5cqw;width:90cqw;top:33cqw;height:36cqw;border-radius:0 0 50% 50%/0 0 69.4% 69.4%}
+.w2{left:0;width:100cqw;top:44cqw;height:39.8cqw;border-radius:0 0 50% 50%/0 0 69.8% 69.8%}
+.face{position:absolute;border:4px solid #4a2350;border-radius:50%}
+.f1{left:5cqw;width:90cqw;top:8cqw;height:50cqw;background:radial-gradient(ellipse closest-side,#ffe3ee 0 90%,#f78fb3 91%)}
+.f2{left:0;width:100cqw;top:16.2cqw;height:55.6cqw;background:radial-gradient(ellipse closest-side,#ffc9de 0 80%,#f78fb3 100%)}
+
+/* the video oval sits on the top surface, same proportions as before (70% of the ellipse, centered) */
+.screen{position:absolute;left:18.5cqw;top:15.5cqw;width:63cqw;height:35cqw;border:4px solid #fff;border-radius:50%;clip-path:ellipse(50% 50%);overflow:hidden;background:#4a2350;isolation:isolate;container-type:size}
+/* the 16:9 video always covers the oval, centered */
+.screen>*{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);border:0}
+
+/* "tap to start" cover over the video oval: browsers only allow sound after a tap */
+.start{position:absolute;left:18.5cqw;top:15.5cqw;width:63cqw;height:35cqw;margin:0;padding:0 4cqw;border:4px solid #fff;border-radius:50%;background:#4a2350e6;color:#fff;font:400 4.4cqw/1.2 'Cherry Bomb One',cursive;box-shadow:none;z-index:1}
+.start:active{transform:none}
+.start:disabled{cursor:default;opacity:.9}
 #candles{position:absolute;inset:0;z-index:2;pointer-events:none}
-#candles i{position:absolute;width:var(--w);height:7cqw;margin:-7cqw 0 0 calc(var(--w)/-2);border:1px solid #4a2350;border-radius:2px;background:repeating-linear-gradient(35deg,#4cc9c0 0 4px,#fff 4px 8px)}
+#candles i{position:absolute;width:var(--w);height:4.6cqw;margin:-4.6cqw 0 0 calc(var(--w)/-2);border:1px solid #4a2350;border-radius:2px;background:repeating-linear-gradient(35deg,#4cc9c0 0 4px,#fff 4px 8px)}
 #candles i:nth-child(even){background:repeating-linear-gradient(35deg,#ff5d8f 0 4px,#fff 4px 8px)}
-#candles i:before{content:"";position:absolute;bottom:100%;left:50%;translate:-50% -2px;width:max(4px,var(--w));height:4cqw;border-radius:50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff6a8 20%,#ffb01f 55%,#ff6a1f);animation:flame .3s infinite alternate}
+#candles i:before{content:"";position:absolute;bottom:100%;left:50%;translate:-50% -2px;width:max(4px,var(--w));height:2.8cqw;border-radius:50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff6a8 20%,#ffb01f 55%,#ff6a1f);animation:flame .3s infinite alternate}
 @keyframes flame{to{transform:scale(.8,1.15)}}
+#sprinkles u{position:absolute;width:2.2cqw;height:.85cqw;margin:-.42cqw -1.1cqw;border-radius:9px}
+
 #party>#walkers{position:absolute;inset:0;z-index:1;pointer-events:none}
 .pal{position:absolute;left:0;top:0;width:var(--s);height:var(--s);will-change:transform}
 .hop{position:relative;width:100%;height:100%;animation:hop .35s ease-in-out infinite alternate}
@@ -49,11 +76,9 @@ h2{font:400 2.2vh 'Cherry Bomb One',cursive;margin:.5vh 0 0}
 #controls button{margin:3px 2px;padding:6px 12px}
 #party>p{margin:2px}
 #link{display:none}
-@media(prefers-reduced-motion:reduce){.hop,.say,#candles i:before{animation:none}}
+@media(prefers-reduced-motion:reduce){.hop,.say,#candles i:before{animation:none}.bl{animation:none;top:var(--y)}}
 .pal[hidden]{display:none}
-#sprinkles u{position:absolute;width:2.8cqw;height:1.1cqw;margin:-.55cqw -1.4cqw;border-radius:9px}
 .say{left:85%;bottom:70%;translate:none}
-.flags{display:none}
 #controls button{margin:2px 1px;padding:4px 9px;font-size:14px}
 #hello{margin:2px 0;font-size:min(7vw,4.5vh)}
 #party>p{margin:0}
@@ -62,7 +87,7 @@ h2{font:400 2.2vh 'Cherry Bomb One',cursive;margin:.5vh 0 0}
 </style>
 </head>
 <body>
-<div class="flags" id="flags"></div>
+<div id="deco" aria-hidden="true"><svg id="bunting"></svg></div>
 <section id="setup" hidden>
   <h1>Make a birthday mixtape</h1>
   <form id="form">
@@ -79,9 +104,13 @@ h2{font:400 2.2vh 'Cherry Bomb One',cursive;margin:.5vh 0 0}
   <h1 id="hello"></h1>
   <div id="walkers"></div>
   <div id="stage"><div id="cake">
+    <i class="plate"></i>
+    <div class="wall w2"></div><svg class="drip" id="d2" viewBox="0 0 100 95" aria-hidden="true"></svg><i class="face f2"></i>
+    <div class="wall w1"></div><svg class="drip" id="d1" viewBox="0 0 100 95" aria-hidden="true"></svg><i class="face f1"></i>
     <div id="sprinkles" aria-hidden="true"></div>
-    <div id="candles" role="img"></div>
     <div class="screen"><div id="yt"></div></div>
+    <button id="start" class="start" type="button" disabled>Loading…</button>
+    <div id="candles" role="img"></div>
   </div></div>
   <p id="count" aria-live="polite"></p>
   <div id="controls"><button id="prev" aria-label="Previous song">⏮</button><button id="play" aria-label="Play or pause">▶</button><button id="next" aria-label="Next song">⏭</button><button id="copy">Copy link</button><button id="edit">Edit</button></div>
@@ -89,7 +118,38 @@ h2{font:400 2.2vh 'Cherry Bomb One',cursive;margin:.5vh 0 0}
 </section>
 <script>
 const $=id=>document.getElementById(id);
-$('flags').innerHTML='<i></i>'.repeat(60);
+const COPIES=3; // extra copies of every walker (4 walkers x (1+3) = 16 on screen)
+
+// ---- background: bunting along the top + balloons that float up and loop ----
+function bunting(){
+  const W=innerWidth,cols=['#ff5d8f','#ffc43d','#4cc9c0','#9b5de5'];
+  const swags=Math.max(2,Math.round(W/240)),sw=W/swags,sag=8,y=3;
+  let h='';
+  for(let s=0;s<swags;s++){
+    const x0=s*sw,x1=x0+sw,cx=(x0+x1)/2,cy=y+2*sag;
+    h+=`<path d="M${x0} ${y}Q${cx} ${cy} ${x1} ${y}" fill="none" stroke="#4a2350" stroke-width="1.5"/>`;
+    const n=Math.max(4,Math.round(sw/26));
+    for(let k=0;k<n;k++){
+      const t=(k+.5)/n,u=1-t;
+      const bx=u*u*x0+2*u*t*cx+t*t*x1,by=u*u*y+2*u*t*cy+t*t*y;
+      const tx=2*u*(cx-x0)+2*t*(x1-cx),ty=2*u*(cy-y)+2*t*(y-cy);
+      const ang=Math.atan2(ty,tx)*180/Math.PI;
+      h+=`<polygon points="-9,0 9,0 0,18" fill="${cols[(s*n+k)%4]}" stroke="#4a2350" stroke-width="1.5" stroke-linejoin="round" transform="translate(${bx} ${by}) rotate(${ang})"/>`;
+    }
+  }
+  $('bunting').innerHTML=h;
+}
+// [left %, color, width px, seconds to rise the full screen, resting top % (reduced motion only)]
+[[4,'#ff5d8f',44,19,30],[12,'#4cc9c0',38,24,60],[21,'#ffc43d',42,17,20],[30,'#9b5de5',36,26,75],
+ [41,'#ff5d8f',40,21,45],[53,'#ffc43d',44,18,65],[64,'#4cc9c0',40,25,25],[74,'#9b5de5',42,20,55],
+ [83,'#ff5d8f',38,23,35],[92,'#ffc43d',44,16,70],[97,'#4cc9c0',36,27,15]]
+.forEach(([l,c,w,t,y],i)=>{
+  const b=document.createElement('div');b.className='bl';
+  b.style.cssText=`left:${l}%;--c:${c};--w:${w}px;--t:${t}s;--s:${3+i%3}s;--y:${y}%;animation-delay:${-(i*5.3%t)}s,${-i*.7}s`;
+  $('deco').append(b);
+});
+bunting();
+
 for(let i=1;i<=4;i++){
   $('songs').innerHTML+=`<input class="s" type="url" placeholder="YouTube link ${i}" aria-label="YouTube link ${i}" ${i==1?'required':''}>`;
   $('photos').innerHTML+=`<input class="p" type="url" placeholder="Picture link ${i}" aria-label="Picture link ${i}">`;
@@ -107,9 +167,9 @@ $('form').onsubmit=e=>{
   location.hash=enc({n:$('name').value.trim(),a:+$('age').value,s,p:values('.p')});
 };
 
-// Pictures roam all the free space between the title and song controls, bouncing off the round cake.
+// Pictures roam all the free space between the title and song controls, bouncing off the cake.
 let walk=[],last=0,area;
-// Each walker is a circle at px,py. It can go anywhere, and gets nudged off the cake, buttons, title and screen edges.
+// Each walker is a circle at px,py. It can go anywhere, and gets nudged off the cake tiers, buttons, title and screen edges.
 function nudge(w){
   const r=w.s*.72;
   const away=(ox,oy,min)=>{
@@ -119,32 +179,51 @@ function nudge(w){
     w.px=ox+nx*min;w.py=oy+ny*min;
     if(dot<0){w.vx-=2*dot*nx;w.vy-=2*dot*ny}
   };
-  away(area.cx,area.cy,area.r+r);
-  away(area.cx,area.cy-area.lift,area.r+r);
   for(const q of area.solid)away(Math.max(q.left,Math.min(w.px,q.right)),Math.max(q.top,Math.min(w.py,q.bottom)),r);
   if(w.px<r){w.px=r;w.vx=Math.abs(w.vx)}
   if(w.px>area.w-r){w.px=area.w-r;w.vx=-Math.abs(w.vx)}
   if(w.py<r){w.py=r;w.vy=Math.abs(w.vy)}
   if(w.py>area.h-r){w.py=area.h-r;w.vy=-Math.abs(w.vy)}
 }
+// the cake's silhouette as boxes, in fractions of the cake: top tier, bottom tier, plate
+const CAKE_BOXES=[[.05,.084,.95,.726],[0,.171,1,.882],[-.04,.5,1.04,.955]];
+// wavy pink icing that drips over the front rim of a tier (units: 1 = 1% of cake width)
+function drizzle(svg,cx,cy,rx,ry,maxL){
+  const drips=[];
+  for(let x=-rx+8+Math.random()*4;x<rx-6;x+=15+Math.random()*7)drips.push({x,w:3+Math.random()*1.4,L:maxL*(.5+Math.random()*.5)});
+  const top=[],bot=[];
+  for(let x=-rx;x<=rx+.01;x+=.5){
+    const e=cy+(ry-1.5)*Math.sqrt(Math.max(0,1-(x/rx)**2));
+    let t=2.4+.5*Math.sin(x*.7);
+    for(const d of drips){const u=(x-d.x)/d.w;if(Math.abs(u)<1)t=Math.max(t,2.4+d.L*Math.sqrt(1-u*u))}
+    top.push([cx+x,e]);bot.push([cx+x,e+t]);
+  }
+  const pts=top.concat(bot.reverse()).map(q=>q[0].toFixed(2)+','+q[1].toFixed(2)).join(' ');
+  svg.innerHTML=`<polygon points="${pts}" fill="#f78fb3" stroke="#4a2350" stroke-width=".9" stroke-linejoin="round"/>`;
+}
 function place(){
   if(!data||$('party').hidden)return;
   const stage=$('stage'),cake=$('cake');
-  const s=Math.min(56,Math.max(40,innerWidth*.12)),lane=s*1.44+8;
+  const s=Math.min(52,Math.max(36,innerWidth*.11)),lane=s*1.44+8;
   // the bottom lane gets a bit extra, so the cake sits high
   const top=lane,bottom=lane*1.25+11,H=stage.offsetHeight,W=stage.offsetWidth;
   const d=Math.max(Math.min(W*.6,H*.35),Math.min(W,(H-top-bottom)/1.05));
   stage.classList.add('tall');
-  cake.style.width=cake.style.height=d+'px';
-  cake.style.marginTop=top+d*.05+'px';
+  // two-tier cake on a plate (the plate is 8% wider than the cake): height is 0.95 x width
+  const cw=Math.min(W-4,d/.95)/1.08,ch=cw*.95;
+  cake.style.width=cw+'px';cake.style.height=ch+'px';
+  cake.style.marginTop=top+(d-ch)/2+'px';
   const box=$('party').getBoundingClientRect(),c=cake.getBoundingClientRect();
+  const cl=c.left-box.left,ct=c.top-box.top;
   const solid=[...document.querySelectorAll('#hello,#controls button,#link')].map(e=>e.getBoundingClientRect()).filter(q=>q.width)
-    .map(q=>({left:q.left-box.left,right:q.right-box.left,top:q.top-box.top,bottom:q.bottom-box.top}));
-  area={cx:c.left-box.left+c.width/2,cy:c.top-box.top+c.height/2,r:c.width/2,lift:c.width*.05,w:box.width,h:box.height,solid};
-  const stageTop=stage.getBoundingClientRect().top-box.top;
-  walk=[...$('walkers').children].map((el,i)=>{
-    // two start above the cake, two below
-    const w={d:el,s,px:area.w*(i%2?.75:.25),py:i<2?stageTop+lane/2:area.cy+area.r+lane/2};
+    .map(q=>({left:q.left-box.left,right:q.right-box.left,top:q.top-box.top,bottom:q.bottom-box.top}))
+    .concat(CAKE_BOXES.map(([l,t,r,b])=>({left:cl+l*c.width,right:cl+r*c.width,top:ct+t*c.height,bottom:ct+b*c.height})));
+  area={w:box.width,h:box.height,solid};
+  const stageTop=stage.getBoundingClientRect().top-box.top,cakeBottom=c.bottom-box.top;
+  walk=[...$('walkers').children].map((el,i,all)=>{
+    // spread them out: alternate above / below the cake, evenly across the width
+    const cols=Math.ceil(all.length/2),col=Math.floor(i/2);
+    const w={d:el,s,px:area.w*((col+.5)/cols),py:i%2?cakeBottom+lane/2:stageTop+lane/2};
     el.style.setProperty('--s',s+'px');el.hidden=false;
     turn(w);nudge(w);draw(w);return w;
   });
@@ -164,7 +243,7 @@ function step(now){
   requestAnimationFrame(step);
 }
 requestAnimationFrame(step);
-onresize=place;
+onresize=()=>{bunting();place()};
 document.fonts.ready.then(place);
 
 function show(){
@@ -175,31 +254,37 @@ function show(){
   at=0;
   $('hello').textContent=`Happy bday, ${data.n}! 🎉`;
   $('link').value=location.href;
-  $('walkers').replaceChildren(...[0,1,2,3].map(i=>{
+  // 4 originals first (they get the speech bubbles), then COPIES more of each
+  $('walkers').replaceChildren(...Array.from({length:4*(1+COPIES)},(_,n)=>{
+    const i=n%4,orig=n<4;
     const d=document.createElement('div');d.className='pal';
-    d.innerHTML='<div class="hop"><span>🥳</span><b class="hat"></b><em class="say">happy bday!</em></div>';
-    d.querySelector('.say').style.animationDelay=-i+'s';
+    d.innerHTML='<div class="hop"><span>🥳</span><b class="hat"></b>'+(orig?'<em class="say">happy bday!</em>':'')+'</div>';
+    if(orig)d.querySelector('.say').style.animationDelay=-i+'s';
+    d.querySelector('.hop').style.animationDelay=-(n*.13)+'s';
     if(data.p[i]){
-      const img=new Image();img.alt='Birthday picture';
+      const img=new Image();img.alt=orig?'Birthday picture':'';
       img.onload=()=>d.querySelector('span').replaceWith(img);
       img.src=data.p[i];
     }
     return d;
   }));
   const age=Math.min(Math.max(data.a||1,1),120);
-  $('candles').style.setProperty('--w',Math.min(3,190/age)+'cqw');
+  $('candles').style.setProperty('--w',Math.min(2.3,120/age)+'cqw');
   $('candles').setAttribute('aria-label',age+' birthday candles');
+  // candles ring the edge of the top surface (ellipse centered at 50,33 in cake-width units)
   $('candles').replaceChildren(...Array.from({length:age},(_,k)=>{
-    const c=document.createElement('i'),t=(k+.5)/age*2*Math.PI,y=50-44*Math.cos(t);
-    c.style.left=50+44*Math.sin(t)+'%';c.style.top=y+'%';c.style.zIndex=Math.round(y);return c;
+    const c=document.createElement('i'),t=(k+.5)/age*2*Math.PI,y=33-22*Math.cos(t);
+    c.style.left=50+39.6*Math.sin(t)+'cqw';c.style.top=y+'cqw';c.style.zIndex=Math.round(y*10);return c;
   }));
   $('sprinkles').replaceChildren(...Array.from({length:90},(_,k)=>{
-    const e=document.createElement('u'),t=k/90*2*Math.PI,r=37+Math.random()*10;
-    e.style.cssText=`left:${50+r*Math.sin(t)}%;top:${50-r*Math.cos(t)}%;rotate:${Math.random()*180}deg;background:${['#ffc43d','#4cc9c0','#fff','#9b5de5','#d6246e'][k%5]}`;
+    const e=document.createElement('u'),t=k/90*2*Math.PI,r=(37+Math.random()*10)/100;
+    e.style.cssText=`left:${50+r*90*Math.sin(t)}cqw;top:${33-r*50*Math.cos(t)}cqw;rotate:${Math.random()*180}deg;background:${['#ffc43d','#4cc9c0','#fff','#9b5de5','#d6246e'][k%5]}`;
     return e;
   }));
+  drizzle($('d1'),50,33,45,25,5.5);drizzle($('d2'),50,44,50,27.8,6.5);
   place();
   label();
+  $('start').hidden=false;$('start').disabled=!ready;$('start').textContent=ready?'Tap to start the party 🎉':'Loading…';
   if(ready)player.cueVideoById(data.s[0]);else loadYT();
 }
 const label=()=>$('count').textContent=`Song ${at+1} of ${data.s.length}`;
@@ -209,7 +294,7 @@ function loadYT(){
 }
 window.onYouTubeIframeAPIReady=()=>{
   player=new YT.Player('yt',{videoId:data.s[at],playerVars:{playsinline:1},events:{
-    onReady:()=>ready=true,
+    onReady:()=>{ready=true;$('start').disabled=false;$('start').textContent='Tap to start the party 🎉'},
     onStateChange:e=>{$('play').textContent=e.data==1?'⏸':'▶';if(e.data==0)go(1)}
   }});
 };
@@ -217,6 +302,7 @@ function go(step){
   at=(at+step+data.s.length)%data.s.length;label();
   if(ready)player.loadVideoById(data.s[at]);
 }
+$('start').onclick=()=>{$('start').hidden=true;if(ready)player.playVideo()};
 $('prev').onclick=()=>go(-1);
 $('next').onclick=()=>go(1);
 $('play').onclick=()=>{if(ready)player.getPlayerState()==1?player.pauseVideo():player.playVideo()};
