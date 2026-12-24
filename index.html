@@ -8,61 +8,88 @@
 <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font:600 16px Nunito,system-ui,sans-serif;color:#4a2350;text-align:center;
-background:radial-gradient(circle,#fff 3px,transparent 4px) 0 0/46px 46px,#ffc9de}
-.flags{display:flex;justify-content:center;overflow:hidden}
-.flags i{flex:0 0 36px;height:42px;background:#ff5d8f;clip-path:polygon(0 0,100% 0,50% 100%)}
-.flags i:nth-child(3n+2){background:#ffc43d}.flags i:nth-child(3n){background:#4cc9c0}
-main{max-width:520px;margin:auto;padding:16px}
-h1{font:400 clamp(2rem,9vw,3.2rem)/1.15 'Cherry Bomb One',cursive;color:#d6246e;margin:8px 0;overflow-wrap:anywhere}
-.card{background:#fffaf0;border:4px solid #4a2350;border-radius:28px;padding:18px;box-shadow:0 8px 0 #4a2350}
-input{width:100%;padding:10px 14px;margin:4px 0;border:2px solid #d9a9c4;border-radius:14px;font:inherit;background:#fff;color:#4a2350}
-button{font:800 1rem Nunito,sans-serif;background:#ffc43d;color:#4a2350;border:3px solid #4a2350;border-radius:99px;padding:9px 18px;margin:5px;cursor:pointer;box-shadow:0 4px 0 #4a2350}
-button:active{transform:translateY(3px);box-shadow:none}
-h2{font:400 1.3rem 'Cherry Bomb One',cursive;margin:14px 0 2px}
-#pics{display:flex;justify-content:center;gap:10px;margin:64px 0 24px}
-.pal{position:relative;flex:1;max-width:110px;aspect-ratio:1;animation:hop .6s ease-in-out infinite alternate}
-.pal:nth-child(even){animation-delay:-.6s}
-.pal img,.pal span{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid #fff;background:#ffe08a;display:grid;place-items:center;font-size:2.5rem}
-.hat{position:absolute;width:50%;height:58%;left:25%;top:-46%;transform:rotate(-8deg)}
-.hat:before{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,100% 100%,0 100%);background:repeating-linear-gradient(-25deg,#4cc9c0 0 9px,#ff5d8f 9px 18px)}
-.hat:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#ffc43d;left:calc(50% - 8px);top:-8px}
-@keyframes hop{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-18px) rotate(4deg)}}
-.screen{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#4a2350}
-.screen>*{width:100%;height:100%;border:0}
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;height:100dvh;font:600 16px Nunito,system-ui,sans-serif;color:#4a2350;text-align:center;background:radial-gradient(circle,#fff 3px,transparent 4px) 0 0/46px 46px,#ffc9de}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.pal{animation:none}}
+.flags{display:flex;overflow:hidden;flex:none}
+.flags i{flex:0 0 36px;height:2.5vh;background:#ff5d8f;clip-path:polygon(0 0,100% 0,50% 100%)}
+.flags i:nth-child(3n+2){background:#ffc43d}.flags i:nth-child(3n){background:#4cc9c0}
+section{flex:1;min-height:0;padding:6px 10px;display:flex;flex-direction:column}
+h1{font:400 min(8vw,5vh)/1.15 'Cherry Bomb One',cursive;color:#d6246e;margin:0;overflow-wrap:anywhere}
+input{width:100%;min-width:0;padding:.4vh 10px;margin:.2vh 0;border:2px solid #d9a9c4;border-radius:12px;font:600 max(12px,1.8vh) Nunito,sans-serif;background:#fff;color:#4a2350}
+button{font:800 .95rem Nunito,sans-serif;background:#ffc43d;color:#4a2350;border:3px solid #4a2350;border-radius:99px;padding:6px 14px;margin:3px;cursor:pointer;box-shadow:0 3px 0 #4a2350}
+button:active{transform:translateY(2px);box-shadow:none}
+#setup{justify-content:center}
+#form{width:100%;max-width:520px;margin:1vh auto;background:#fffaf0;border:3px solid #4a2350;border-radius:22px;padding:1vh 14px}
+h2{font:400 2.2vh 'Cherry Bomb One',cursive;margin:.5vh 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+#err{margin:.3vh}
+#party{position:relative;overflow:hidden}
+#party>*{position:relative;z-index:2;flex:none}
+#party>#stage{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+#stage.tall{place-items:start center!important}
+#stage.tall #cake{margin-top:11cqw}
+#cake{width:min(92cqw,70cqh);height:min(92cqw,70cqh);position:relative;container-type:size;border-radius:50%;border:4px solid #4a2350;background:radial-gradient(circle,#ffe3ee 0 64%,#f78fb3 65%);box-shadow:0 8px 0 #c98b5e,0 11px 0 #4a2350}
+.screen{position:absolute;left:15%;top:15%;width:70%;height:70%;border:4px solid #fff;border-radius:50%;clip-path:circle(50%);overflow:hidden;background:#4a2350;isolation:isolate}
+.screen>*{position:absolute;top:0;left:-39%;width:178%;height:100%;border:0}
+#candles{position:absolute;inset:0;z-index:2;pointer-events:none}
+#candles i{position:absolute;width:var(--w);height:7cqw;margin:-7cqw 0 0 calc(var(--w)/-2);border:1px solid #4a2350;border-radius:2px;background:repeating-linear-gradient(35deg,#4cc9c0 0 4px,#fff 4px 8px)}
+#candles i:nth-child(even){background:repeating-linear-gradient(35deg,#ff5d8f 0 4px,#fff 4px 8px)}
+#candles i:before{content:"";position:absolute;bottom:100%;left:50%;translate:-50% -2px;width:max(4px,var(--w));height:4cqw;border-radius:50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff6a8 20%,#ffb01f 55%,#ff6a1f);animation:flame .3s infinite alternate}
+@keyframes flame{to{transform:scale(.8,1.15)}}
+#party>#walkers{position:absolute;inset:0;z-index:1;pointer-events:none}
+.pal{position:absolute;left:0;top:0;width:var(--s);height:var(--s);will-change:transform}
+.hop{position:relative;width:100%;height:100%;animation:hop .35s ease-in-out infinite alternate}
+@keyframes hop{from{transform:translateY(0) rotate(-9deg)}to{transform:translateY(-3px) rotate(9deg)}}
+.hop img,.hop>span{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;background:#ffe08a;display:grid;place-items:center;font-size:calc(var(--s)*.55)}
+.hat{position:absolute;width:50%;height:56%;left:25%;top:-44%;rotate:-8deg;clip-path:polygon(50% 0,100% 100%,0 100%);background:repeating-linear-gradient(-25deg,#4cc9c0 0 7px,#ff5d8f 7px 14px)}
+.say{position:absolute;bottom:145%;left:50%;translate:-50% 0;white-space:nowrap;background:#fff;border:2px solid #4a2350;border-radius:12px;padding:0 6px;font:800 11px Nunito,sans-serif;animation:say 4s infinite}
+@keyframes say{0%,60%{opacity:1}70%,90%{opacity:0}}
+#party>#count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#controls button{margin:3px 2px;padding:6px 12px}
+#party>p{margin:2px}
+#link{display:none}
+@media(prefers-reduced-motion:reduce){.hop,.say,#candles i:before{animation:none}}
+.pal[hidden]{display:none}
+#sprinkles u{position:absolute;width:2.8cqw;height:1.1cqw;margin:-.55cqw -1.4cqw;border-radius:9px}
+.say{left:85%;bottom:70%;translate:none}
+.flags{display:none}
+#controls button{margin:2px 1px;padding:4px 9px;font-size:14px}
+#hello{margin:2px 0;font-size:min(7vw,4.5vh)}
+#party>p{margin:0}
+.say{font-size:12px}
+#party{padding-left:2px;padding-right:2px}
 </style>
 </head>
 <body>
 <div class="flags" id="flags"></div>
-<main>
 <section id="setup" hidden>
   <h1>Make a birthday mixtape</h1>
-  <form class="card" id="form">
-    <h2>Who’s it for?</h2><input id="name" placeholder="Their name" maxlength="40" required>
-    <h2>4 YouTube songs</h2><div id="songs"></div>
-    <h2>4 picture links</h2><div id="photos"></div>
+  <form id="form">
+    <h2>Who’s it for?</h2>
+    <input id="name" placeholder="Their name" aria-label="Name" maxlength="24" required>
+    <input id="age" type="number" min="1" max="120" placeholder="Age they’re turning" aria-label="Age" required>
+    <h2>4 YouTube songs</h2><div id="songs" class="two"></div>
+    <h2>4 picture links</h2><div id="photos" class="two"></div>
     <p id="err" role="alert"></p>
     <button>Make their gift</button>
   </form>
 </section>
 <section id="party" hidden>
   <h1 id="hello"></h1>
-  <p>made with love, just for you 🎂</p>
-  <div id="pics"></div>
-  <div class="card">
+  <div id="walkers"></div>
+  <div id="stage"><div id="cake">
+    <div id="sprinkles" aria-hidden="true"></div>
+    <div id="candles" role="img"></div>
     <div class="screen"><div id="yt"></div></div>
-    <p id="count" aria-live="polite"></p>
-    <button id="prev">⏮ Back</button><button id="play">▶ Play</button><button id="next">Next ⏭</button>
-  </div>
-  <p><button id="copy">Copy gift link</button><button id="edit">Edit</button></p>
+  </div></div>
+  <p id="count" aria-live="polite"></p>
+  <div id="controls"><button id="prev" aria-label="Previous song">⏮</button><button id="play" aria-label="Play or pause">▶</button><button id="next" aria-label="Next song">⏭</button><button id="copy">Copy link</button><button id="edit">Edit</button></div>
   <input id="link" readonly aria-label="Gift link">
 </section>
-</main>
 <script>
 const $=id=>document.getElementById(id);
-$('flags').innerHTML='<i></i>'.repeat(40);
+$('flags').innerHTML='<i></i>'.repeat(60);
 for(let i=1;i<=4;i++){
   $('songs').innerHTML+=`<input class="s" type="url" placeholder="YouTube link ${i}" aria-label="YouTube link ${i}" ${i==1?'required':''}>`;
   $('photos').innerHTML+=`<input class="p" type="url" placeholder="Picture link ${i}" aria-label="Picture link ${i}">`;
@@ -70,16 +97,75 @@ for(let i=1;i<=4;i++){
 const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
 const ytId=u=>(u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1];
+const values=c=>[...document.querySelectorAll(c)].map(x=>x.value.trim()).filter(Boolean);
 let data,player,at=0,ready=false;
 
 $('form').onsubmit=e=>{
   e.preventDefault();
-  const links=[...document.querySelectorAll('.s')].map(x=>x.value.trim()).filter(Boolean);
-  const s=links.map(ytId);
+  const s=values('.s').map(ytId);
   if(s.includes(undefined)){$('err').textContent='One of those isn’t a YouTube video link. Paste the link to a single video.';return}
-  const p=[...document.querySelectorAll('.p')].map(x=>x.value.trim()).filter(Boolean);
-  location.hash=enc({n:$('name').value.trim(),s,p});
+  location.hash=enc({n:$('name').value.trim(),a:+$('age').value,s,p:values('.p')});
 };
+
+// Pictures roam all the free space between the title and song controls, bouncing off the round cake.
+let walk=[],last=0,area;
+// Each walker is a circle at px,py. It can go anywhere, and gets nudged off the cake, buttons, title and screen edges.
+function nudge(w){
+  const r=w.s*.72;
+  const away=(ox,oy,min)=>{
+    const dx=w.px-ox,dy=w.py-oy,len=Math.hypot(dx,dy);
+    if(len>=min)return;
+    const nx=len?dx/len:0,ny=len?dy/len:1,dot=w.vx*nx+w.vy*ny;
+    w.px=ox+nx*min;w.py=oy+ny*min;
+    if(dot<0){w.vx-=2*dot*nx;w.vy-=2*dot*ny}
+  };
+  away(area.cx,area.cy,area.r+r);
+  away(area.cx,area.cy-area.lift,area.r+r);
+  for(const q of area.solid)away(Math.max(q.left,Math.min(w.px,q.right)),Math.max(q.top,Math.min(w.py,q.bottom)),r);
+  if(w.px<r){w.px=r;w.vx=Math.abs(w.vx)}
+  if(w.px>area.w-r){w.px=area.w-r;w.vx=-Math.abs(w.vx)}
+  if(w.py<r){w.py=r;w.vy=Math.abs(w.vy)}
+  if(w.py>area.h-r){w.py=area.h-r;w.vy=-Math.abs(w.vy)}
+}
+function place(){
+  if(!data||$('party').hidden)return;
+  const stage=$('stage'),cake=$('cake');
+  const s=Math.min(56,Math.max(40,innerWidth*.12)),lane=s*1.44+8;
+  // the bottom lane gets a bit extra, so the cake sits high
+  const top=lane,bottom=lane*1.25+11,H=stage.offsetHeight,W=stage.offsetWidth;
+  const d=Math.max(Math.min(W*.6,H*.35),Math.min(W,(H-top-bottom)/1.05));
+  stage.classList.add('tall');
+  cake.style.width=cake.style.height=d+'px';
+  cake.style.marginTop=top+d*.05+'px';
+  const box=$('party').getBoundingClientRect(),c=cake.getBoundingClientRect();
+  const solid=[...document.querySelectorAll('#hello,#controls button,#link')].map(e=>e.getBoundingClientRect()).filter(q=>q.width)
+    .map(q=>({left:q.left-box.left,right:q.right-box.left,top:q.top-box.top,bottom:q.bottom-box.top}));
+  area={cx:c.left-box.left+c.width/2,cy:c.top-box.top+c.height/2,r:c.width/2,lift:c.width*.05,w:box.width,h:box.height,solid};
+  const stageTop=stage.getBoundingClientRect().top-box.top;
+  walk=[...$('walkers').children].map((el,i)=>{
+    // two start above the cake, two below
+    const w={d:el,s,px:area.w*(i%2?.75:.25),py:i<2?stageTop+lane/2:area.cy+area.r+lane/2};
+    el.style.setProperty('--s',s+'px');el.hidden=false;
+    turn(w);nudge(w);draw(w);return w;
+  });
+}
+function turn(w){
+  const angle=Math.random()*2*Math.PI,speed=35+Math.random()*40;
+  w.vx=Math.cos(angle)*speed;w.vy=Math.sin(angle)*speed;w.wait=2+Math.random()*3;
+}
+const draw=w=>w.d.style.transform=`translate(${w.px-w.s/2}px,${w.py-w.s*.25}px)`;
+function step(now){
+  const dt=Math.min((now-last)/1000,.05);last=now;
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const w of walk){
+    if((w.wait-=dt)<0)turn(w);
+    w.px+=w.vx*dt;w.py+=w.vy*dt;
+    nudge(w);draw(w);
+  }
+  requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+onresize=place;
+document.fonts.ready.then(place);
 
 function show(){
   data=null;
@@ -89,26 +175,42 @@ function show(){
   at=0;
   $('hello').textContent=`Happy bday, ${data.n}! 🎉`;
   $('link').value=location.href;
-  $('pics').replaceChildren(...[0,1,2,3].map(i=>{
+  $('walkers').replaceChildren(...[0,1,2,3].map(i=>{
     const d=document.createElement('div');d.className='pal';
-    const face=document.createElement(data.p[i]?'img':'span');
-    const fallback=()=>{const f=document.createElement('span');f.textContent='🥳';face.replaceWith(f)};
-    if(data.p[i]){face.alt='Birthday picture';face.onerror=fallback;face.src=data.p[i]}else face.textContent='🥳';
-    const hat=document.createElement('b');hat.className='hat';
-    d.append(face,hat);return d;
+    d.innerHTML='<div class="hop"><span>🥳</span><b class="hat"></b><em class="say">happy bday!</em></div>';
+    d.querySelector('.say').style.animationDelay=-i+'s';
+    if(data.p[i]){
+      const img=new Image();img.alt='Birthday picture';
+      img.onload=()=>d.querySelector('span').replaceWith(img);
+      img.src=data.p[i];
+    }
+    return d;
   }));
+  const age=Math.min(Math.max(data.a||1,1),120);
+  $('candles').style.setProperty('--w',Math.min(3,190/age)+'cqw');
+  $('candles').setAttribute('aria-label',age+' birthday candles');
+  $('candles').replaceChildren(...Array.from({length:age},(_,k)=>{
+    const c=document.createElement('i'),t=(k+.5)/age*2*Math.PI,y=50-44*Math.cos(t);
+    c.style.left=50+44*Math.sin(t)+'%';c.style.top=y+'%';c.style.zIndex=Math.round(y);return c;
+  }));
+  $('sprinkles').replaceChildren(...Array.from({length:90},(_,k)=>{
+    const e=document.createElement('u'),t=k/90*2*Math.PI,r=37+Math.random()*10;
+    e.style.cssText=`left:${50+r*Math.sin(t)}%;top:${50-r*Math.cos(t)}%;rotate:${Math.random()*180}deg;background:${['#ffc43d','#4cc9c0','#fff','#9b5de5','#d6246e'][k%5]}`;
+    return e;
+  }));
+  place();
   label();
   if(ready)player.cueVideoById(data.s[0]);else loadYT();
 }
 const label=()=>$('count').textContent=`Song ${at+1} of ${data.s.length}`;
 function loadYT(){
-  if(window.YT)return;
-  const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.body.append(t);
+  if($('ytapi'))return;
+  const t=document.createElement('script');t.id='ytapi';t.src='https://www.youtube.com/iframe_api';document.body.append(t);
 }
 window.onYouTubeIframeAPIReady=()=>{
   player=new YT.Player('yt',{videoId:data.s[at],playerVars:{playsinline:1},events:{
     onReady:()=>ready=true,
-    onStateChange:e=>{$('play').textContent=e.data==1?'⏸ Pause':'▶ Play';if(e.data==0)go(1)}
+    onStateChange:e=>{$('play').textContent=e.data==1?'⏸':'▶';if(e.data==0)go(1)}
   }});
 };
 function go(step){
@@ -120,10 +222,10 @@ $('next').onclick=()=>go(1);
 $('play').onclick=()=>{if(ready)player.getPlayerState()==1?player.pauseVideo():player.playVideo()};
 $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(location.href);$('copy').textContent='Copied!'}
-  catch(e){$('link').select();$('copy').textContent='Press copy on the selected link'}
+  catch(e){$('link').style.display='block';$('link').select();$('copy').textContent='Copy the link below'}
 };
 $('edit').onclick=()=>{
-  $('name').value=data.n;
+  $('name').value=data.n;$('age').value=data.a||'';
   document.querySelectorAll('.s').forEach((x,i)=>x.value=data.s[i]?'https://youtu.be/'+data.s[i]:'');
   document.querySelectorAll('.p').forEach((x,i)=>x.value=data.p[i]||'');
   if(ready)player.pauseVideo();
